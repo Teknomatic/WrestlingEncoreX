@@ -630,7 +630,7 @@ Function FindSmashes(cyc,level) ;0=low contact, 1=high contact
    If ItemCollide(cyc,v,RealX#(cyc),RealZ#(cyc),0)
     Pop(0,Rnd(2,7),0)
     ProduceSound(p(cyc),sPain(Rnd(1,3)),GetVoice(cyc),1)
-    ProduceSound(i(v),iSound(iType(v)),22050,1)  
+    ItemBreakSound(v,44100,1)
     If iExplodable(iType(v))>0 And iState(v)=0
      randy=Rnd(0,2)
      If randy=0 Then CreateExplosion(i(v),iX#(v),iY#(v),iZ#(v),iExplodable(iType(v)))

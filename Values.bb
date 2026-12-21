@@ -292,6 +292,7 @@ Next
 Global sFall=Load3DSound("Sound/Movement/Fall.wav")
 Global sThud=Load3DSound("Sound/Movement/Thud.wav")
 Global sRopes=Load3DSound("Sound/Movement/Ropes.wav")
+Global sRingImpact=Load3DSound("Sound/Movement/RingImpact01.wav")
 ;impacts
 Global sSwing=Load3DSound("Sound/Movement/Swing.wav")
 Dim sImpact(6)
@@ -319,6 +320,9 @@ Global sSmashMetal=Load3DSound("Sound/Props/Smash_Metal.wav")
 Global sSmashPlastic=Load3DSound("Sound/Props/Smash_Plastic.wav")
 Global sSmashWire=Load3DSound("Sound/Props/Smash_Wire.wav")
 Global sSmashWood=Load3DSound("Sound/Props/Smash_Wood.wav")
+Global sSmashTable01=Load3DSound("Sound/Props/Smash_Table01.wav")
+Global sSmashTable02=Load3DSound("Sound/Props/Smash_Table02.wav")
+Global sSmashLadder=Load3DSound("Sound/Props/Smash_Ladder.wav")
 ;pain
 Global sChoke=Load3DSound("Sound/Speech/Choke.wav")
 Dim sPain(6)
@@ -1652,7 +1656,7 @@ iFlammable(n)=1 : iExplodable(n)=0
 ;metal ladder
 n=10
 iName$(n)="Metal Ladder" : iFile$(n)="Items/Ladder.3DS"
-iSound(n)=sSmashMetal : iDamage(n)=5
+iSound(n)=sSmashLadder : iDamage(n)=5
 iSizeX#(n)=6 : iSizeZ#(n)=4
 iCarryY#(n,0)=-15 : iCarryY#(n,1)=-3
 iCarryA#(n,0)=0 : iCarryA#(n,1)=0

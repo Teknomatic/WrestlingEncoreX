@@ -113,7 +113,7 @@ If arenaCrowd=0 Then crowdVol#=0 Else crowdVol#=0.2
 crowdVolTarget#=crowdVol#
 crowdPitch#=44100 : crowdPitchTarget#=crowdPitch# 
 ChannelVolume chCrowd,crowdVol#
-chThemeVol#=1.0
+chThemeVol#=2.0
 ;load location
 MatchLoader("Please Wait","Loading Arena",0)
 LoadArena()

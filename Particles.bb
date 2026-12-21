@@ -267,7 +267,7 @@ Function ExplosionCycle()
    If exTim(cyc)=15 And exType(cyc)=10
     For v=1 To no_items
      If BlastProximity(cyc,iX#(v),iY#(v),iZ#(v),30)
-      ProduceSound(i(v),iSound(iType(v)),22050,1)
+      ItemBreakSound(v,44100,1)
       If iState(v)=0 Then Animate i(v),3,2.0,1,0 Else Animate i(v),3,2.0,2,5
       iState(v)=1 : iA#(v)=iA#(v)+Rnd(-20,20)
       iX#(v)=iX#(v)+Rnd(-2,2) : iZ#(v)=iZ#(v)+Rnd(-2,2)
