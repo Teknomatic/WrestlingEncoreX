@@ -27,6 +27,55 @@ Function ProduceSound(entity,sound,pitch,vol#)
  EndIf
 End Function
 
+;CHECK WHETHER A WRESTLER IS ON THE RING MAT
+Function OnRingMat(cyc)
+ value=0
+ If pPlatform(cyc)=0 And pGround#(cyc)=wStage# And pY#(cyc)=<wStage#+2 And InsideRing(pX#(cyc),pZ#(cyc),0) Then value=1
+ Return value
+End Function
+
+;PLAY THE RING MAT IMPACT
+Function RingMatImpact(cyc)
+ If OnRingMat(cyc) Then ProduceSound(p(cyc),sRingImpact,44100,2)
+End Function
+
+;PLAY THE APPROPRIATE FALL AND THUD FOR A MAT IMPACT
+Function MatImpact(cyc,pitch,fallVol#,thudVol#)
+ If OnRingMat(cyc)
+  RingMatImpact(cyc)
+ Else
+  ProduceSound(p(cyc),sFall,pitch,fallVol#)
+  ProduceSound(p(cyc),sThud,pitch,thudVol#)
+ EndIf
+End Function
+
+;PLAY A FALL SOUND OR THE RING MAT IMPACT
+Function MatFallImpact(cyc,pitch,vol#)
+ If OnRingMat(cyc)
+  RingMatImpact(cyc)
+ Else
+  ProduceSound(p(cyc),sFall,pitch,vol#)
+ EndIf
+End Function
+
+;PLAY A THUD SOUND OR THE RING MAT IMPACT
+Function MatThudImpact(cyc,pitch,vol#)
+ If OnRingMat(cyc)
+  RingMatImpact(cyc)
+ Else
+  ProduceSound(p(cyc),sThud,pitch,vol#)
+ EndIf
+End Function
+
+;PLAY AN ITEM'S BREAK SOUND
+Function ItemBreakSound(item,pitch,vol#)
+ sound=iSound(iType(item))
+ If iType(item)=1
+  If Rnd(1,2)=1 Then sound=sSmashTable01 Else sound=sSmashTable02
+ EndIf
+ ProduceSound(i(item),sound,pitch,vol#)
+End Function
+
 ;---------------------------------------------------------------------------
 ;///////////////////////////// GRAPHICAL ///////////////////////////////////
 ;---------------------------------------------------------------------------

@@ -381,8 +381,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=41 Then FindSmashes(v,1)
   If pAnimTim(cyc)=51
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-5 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+2 : pHeat(v)=pHeat(v)-5
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -407,7 +407,7 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=13 Or pAnimTim(cyc)=25 Or pAnimTim(cyc)=35 Or pAnimTim(cyc)=46 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0) 
   If pAnimTim(cyc)=20 Then ProduceSound(p(v),sPain(Rnd(1,2)),GetVoice(v),1)
   If pAnimTim(cyc)=25 Then ProduceSound(p(cyc),sSwing,21000,Rnd(0.2,0.5))
-  If pAnimTim(cyc)=40 Then ProduceSound(p(v),sFall,22050,0.5) : Pop(0,Rnd(3,5),0)
+  If pAnimTim(cyc)=40 Then MatFallImpact(v,22050,0.5) : Pop(0,Rnd(3,5),0)
   If pAnimTim(cyc)>40 And EntityY(FindChild(p(v),"Hips"),1)<wStage#+5 Then pY#(v)=pY#(v)+0.1
   If pAnimTim(cyc)>66
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,180)
@@ -427,14 +427,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=24 Or pAnimTim(cyc)=36 Or pAnimTim(cyc)=48 Then pStepTim(cyc)=99
   If pAnimTim(cyc)=8 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0) 
   If pAnimTim(cyc)=8 Then ProduceSound(p(v),sPain(Rnd(1,2)),GetVoice(v),1)
-  If pAnimTim(cyc)=25 Then ProduceSound(p(v),sPain(4),GetVoice(v),1) 
+  If pAnimTim(cyc)=25 Then ProduceSound(p(v),sPain(4),GetVoice(v),0.3) 
   If pAnimTim(cyc)=30 Then Pop(cyc,Rnd(2,7),0)
   If pAnimTim(cyc)=32 Then ProduceSound(p(cyc),sSwing,21000,Rnd(0.2,0.5))
   If pAnimTim(cyc)=42 Then FindSmashes(v,1)
   If pAnimTim(cyc)=52
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-10 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+2 : pHeat(v)=pHeat(v)-5
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -462,8 +462,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=30 Then FindSmashes(v,1)
   If pAnimTim(cyc)=36 
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-3 : pHP(v)=0 : pDT(v)=250-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+2 : pHeat(v)=pHeat(v)-2
    FindSmashes(v,0) : ScarArea(v,0,0,0,20)
@@ -494,8 +494,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=50 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=60
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-6 : pHP(v)=0 : pDT(v)=275-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -528,8 +528,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=135 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=145
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,0)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0
    pDT(cyc)=50-pHealth(cyc) : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
@@ -562,8 +562,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=95 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=102
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0
    pDT(cyc)=50-pHealth(cyc) : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
@@ -594,8 +594,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=55 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=60
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0
    pDT(cyc)=50-pHealth(cyc) : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
@@ -628,8 +628,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=135 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=145
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0
    pDT(cyc)=50-pHealth(cyc) : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
@@ -663,8 +663,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=100 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=107
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0
    pDT(cyc)=50-pHealth(cyc) : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
@@ -701,8 +701,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=49 Then FindSmashes(cyc,0)
   If v>0 And pAnimTim(cyc)=53
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0
    pDT(cyc)=50-pHealth(cyc) : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
@@ -736,8 +736,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=35 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=45
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -767,8 +767,8 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=35
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    CreateSpurt(EntityX(pLimb(v,1),1),EntityY(pLimb(v,1),1)-2,EntityZ(pLimb(v,1),1),15,99)
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
@@ -777,7 +777,7 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=57 Then FindSmashes(v,1)
   If pAnimTim(cyc)=75 
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
+   MatImpact(v,22050,0.5,0.5)
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
   EndIf
   If pAnimTim(cyc)>90
@@ -805,8 +805,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=30 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=40
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -837,8 +837,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=40 Then FindSmashes(v,1)
   If pAnimTim(cyc)=48
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-6 : pHP(v)=0 : pDT(v)=250-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -867,16 +867,16 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=47
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(3),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(3),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,1) : ScarLimb(v,3,10)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
   If pAnimTim(cyc)=76
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(1,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(1,3)),GetVoice(v),0.3) 
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
   EndIf
   If pAnimTim(cyc)>97
@@ -905,8 +905,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=58 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=66
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -938,16 +938,16 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=61
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(3),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(3),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,1) : ScarLimb(v,3,10)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
   If pAnimTim(cyc)=91
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(1,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(1,3)),GetVoice(v),0.3) 
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
   EndIf
   If pAnimTim(cyc)>105
@@ -975,7 +975,7 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=50
    Pop(cyc,Rnd(2,7),0)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    CreateSpurt(EntityX(pLimb(v,1),1),EntityY(pLimb(v,1),1)-2,EntityZ(pLimb(v,1),1),15,99)
    pHealth(v)=pHealth(v)-3 : pHP(v)=0 : pDT(v)=200-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
@@ -983,7 +983,7 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=77 Then FindSmashes(v,1)
   If pAnimTim(cyc)=87 
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
+   MatImpact(v,22050,0.5,0.5)
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
   EndIf
   If pAnimTim(cyc)>100
@@ -1015,8 +1015,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=43 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=54
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0)
@@ -1054,8 +1054,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=132 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=140
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,1)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1089,8 +1089,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=72 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=80
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,1)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1163,8 +1163,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=99 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=106
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,1)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1197,8 +1197,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=70 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=82
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1229,16 +1229,16 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=75
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(3),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(3),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,1) : ScarLimb(v,3,10)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
   If pAnimTim(cyc)=105
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(1,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(1,3)),GetVoice(v),0.3) 
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
   EndIf
   If pAnimTim(cyc)>130
@@ -1266,16 +1266,16 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=77
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(3),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(3),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
   If pAnimTim(cyc)=105
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(1,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(1,3)),GetVoice(v),0.3) 
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
   EndIf
   If pAnimTim(cyc)>130
@@ -1302,15 +1302,15 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=43 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=50
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0
    pDT(cyc)=50-pHealth(cyc) : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=72 Then ProduceSound(p(v),sFall,22050,1) : FindSmashes(v,0)
+  If pAnimTim(cyc)=72 Then MatFallImpact(v,44100,1) : FindSmashes(v,0)
   If pAnimTim(cyc)>88
    ChangeAnim(cyc,80) : SharpTransition(cyc,80,0.1)
    ChangeAnim(v,80) : SharpTransition(v,80,180)
@@ -1335,8 +1335,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=68 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=77
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
@@ -1367,8 +1367,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=40 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=48
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
@@ -1400,8 +1400,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=77 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=87
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1436,8 +1436,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=80 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=90
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1469,14 +1469,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=70 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=80
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=120 Then ProduceSound(p(v),sFall,22050,1) : FindSmashes(v,0)
+  If pAnimTim(cyc)=120 Then MatFallImpact(v,44100,1) : FindSmashes(v,0)
   If pAnimTim(cyc)>167
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,0.1)
    ChangeAnim(v,83) : SharpTransition(v,83,0.1)
@@ -1503,8 +1503,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=57 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=67
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
@@ -1534,8 +1534,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=95 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=104
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
@@ -1567,8 +1567,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=110 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=120
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1601,15 +1601,15 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=47 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=55
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=75 Then ProduceSound(p(cyc),sFall,22050,0.3)
-  If pAnimTim(cyc)=90 Then ProduceSound(p(v),sFall,22050,0.3)
+  If pAnimTim(cyc)=75 Then MatFallImpact(cyc,44100,1)
+  If pAnimTim(cyc)=90 Then MatFallImpact(v,22050,0.3)
   If pAnimTim(cyc)>130
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,180)
    If v>0 Then ChangeAnim(v,80) : SharpTransition(v,80,0.1)
@@ -1638,15 +1638,15 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=52 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=60
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=80 Then ProduceSound(p(cyc),sFall,22050,0.3)
-  If pAnimTim(cyc)=95 Then ProduceSound(p(v),sFall,22050,0.3)
+  If pAnimTim(cyc)=80 Then MatFallImpact(cyc,44100,1)
+  If pAnimTim(cyc)=95 Then MatFallImpact(v,22050,0.3)
   If pAnimTim(cyc)>135
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,180)
    If v>0 Then ChangeAnim(v,80) : SharpTransition(v,80,0.1)
@@ -1673,15 +1673,15 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=67
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(3),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(3),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,1) : ScarLimb(v,30,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
   If pAnimTim(cyc)=104 
-   ProduceSound(p(v),sFall,22050,0) : ProduceSound(p(v),sThud,22050,0)
+   MatImpact(v,22050,0,0)
    FindSmashes(v,0)
   EndIf
   If pAnimTim(cyc)>122
@@ -1711,8 +1711,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=63 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=73
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1744,14 +1744,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=42 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=50
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=80 Then ProduceSound(p(v),sFall,22050,0.5)
+  If pAnimTim(cyc)=80 Then MatFallImpact(v,22050,0.5)
   If pAnimTim(cyc)>112
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,270)
    ChangeAnim(v,80) : SharpTransition(v,80,0.1)
@@ -1779,8 +1779,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=57 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=65
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1813,8 +1813,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=47 Then FindSmashes(v,1)
   If pAnimTim(cyc)=57
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1846,14 +1846,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=40 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=50
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=80 Then ProduceSound(p(v),sFall,22050,0.5) : FindSmashes(v,0)
+  If pAnimTim(cyc)=80 Then MatFallImpact(v,22050,0.5) : FindSmashes(v,0)
   If pAnimTim(cyc)>115
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,270)
    ChangeAnim(v,80) : SharpTransition(v,80,0.1)
@@ -1878,15 +1878,15 @@ Function MoveAnims(cyc)
   EndIf
   If pAnimTim(cyc)=42
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(3),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(3),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,1) : ScarLimb(v,30,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
   If pAnimTim(cyc)=67
-   ProduceSound(p(v),sFall,22050,0) : ProduceSound(p(v),sThud,22050,0)
+   MatImpact(v,22050,0,0)
    FindSmashes(v,0)
   EndIf
   If pAnimTim(cyc)>87
@@ -1913,8 +1913,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=42 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=52
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -1945,15 +1945,15 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=60 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=70
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    CreateSpurt(EntityX(pLimb(v,1),1),EntityY(pLimb(v,1),1)-2,EntityZ(pLimb(v,1),1),15,99)
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,3)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=110 Then ProduceSound(p(v),sFall,22050,0.3)
+  If pAnimTim(cyc)=110 Then MatFallImpact(v,22050,0.3)
   If pAnimTim(cyc)>135
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,90)
    ChangeAnim(v,80) : SharpTransition(v,80,0.1)
@@ -1978,8 +1978,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=30 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=40
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-6 : pHP(v)=0 : pDT(v)=275-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -2009,8 +2009,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=34 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=43
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-6 : pHP(v)=0 : pDT(v)=275-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -2043,8 +2043,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=29 Then FindSmashes(v,1)
   If pAnimTim(cyc)=37
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-6 : pHP(v)=0 : pDT(v)=275-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -2075,8 +2075,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=45 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=55
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -2107,8 +2107,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=57 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=57
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -2138,14 +2138,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=47 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=57
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=82 Then ProduceSound(p(v),sFall,22050,0)
+  If pAnimTim(cyc)=82 Then MatFallImpact(v,22050,0)
   If pAnimTim(cyc)>125
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,0.1)
    ChangeAnim(v,80) : SharpTransition(v,80,0.1)
@@ -2171,14 +2171,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=30 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=37
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=50 Then ProduceSound(p(v),sFall,22050,0.5)
+  If pAnimTim(cyc)=50 Then MatFallImpact(v,22050,0.5)
   If pAnimTim(cyc)>100
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,180)
    ChangeAnim(v,80) : SharpTransition(v,80,180)
@@ -2203,8 +2203,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=58 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=68
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
@@ -2267,9 +2267,9 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=>23 And pAnimTim(cyc)=<45 Then MoveTurn(cyc,v,2) 
   If pAnimTim(cyc)=27
    Pop(cyc,Rnd(2,7),1)
-   ProduceSound(p(v),sThud,22050,1)
+   MatThudImpact(v,22050,1)
    ProduceSound(p(v),sImpact(3),22050,0)
-   ProduceSound(p(v),sPain(3),GetVoice(v),1) 
+   ProduceSound(p(v),sPain(3),GetVoice(v),0.3) 
    CreateSpurt(EntityX(pLimb(v,3),1),EntityY(pLimb(v,3),1)-2,EntityZ(pLimb(v,3),1),15,99)
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
@@ -2279,8 +2279,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=35 Then FindSmashes(v,1)
   If pAnimTim(cyc)=45
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
@@ -2307,14 +2307,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=50 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=60
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=80 Then ProduceSound(p(cyc),sFall,22050,0)
+  If pAnimTim(cyc)=80 Then MatFallImpact(cyc,22050,0)
   If pAnimTim(cyc)>112
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,180)
    ChangeAnim(v,80) : SharpTransition(v,80,180)
@@ -2335,9 +2335,9 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=>15 And pAnimTim(cyc)=<38 Then MoveTurn(cyc,v,2)   
   If pAnimTim(cyc)=25
    Pop(cyc,Rnd(2,7),1)
-   ProduceSound(p(v),sThud,22050,1)
+   MatThudImpact(v,22050,1)
    ProduceSound(p(v),sImpact(3),22050,0)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-6 : pHP(v)=0 : pDT(v)=275-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
@@ -2346,8 +2346,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=38 Then FindSmashes(v,1)
   If pAnimTim(cyc)=47
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,5)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    FindSmashes(v,0) : ScarArea(v,0,0,0,10) 
   EndIf
   If pAnimTim(cyc)>77
@@ -2412,8 +2412,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=40 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=50
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
@@ -2444,8 +2444,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=42 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=52
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-9 : pHP(v)=0 : pDT(v)=300-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -2514,14 +2514,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=65 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=75
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=100 Then ProduceSound(p(v),sFall,22050,0)
+  If pAnimTim(cyc)=100 Then MatFallImpact(v,22050,0)
   If pAnimTim(cyc)>135
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,0.1)
    ChangeAnim(v,80) : SharpTransition(v,80,0.1)
@@ -2621,14 +2621,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=65 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=75
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=90 Then ProduceSound(p(cyc),sFall,22050,1) : FindSmashes(v,0)
+  If pAnimTim(cyc)=90 Then MatFallImpact(cyc,44100,1) : FindSmashes(v,0)
   If pAnimTim(cyc)>140
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,0.1)
    ChangeAnim(v,83) : SharpTransition(v,83,0.1)
@@ -2654,8 +2654,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=46 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=52
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -2686,14 +2686,14 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=60 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=70
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,0)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,1) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sImpact(3),22050,1) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=90 Then ProduceSound(p(v),sFall,22050,1) : FindSmashes(v,0)
+  If pAnimTim(cyc)=90 Then MatFallImpact(v,44100,1) : FindSmashes(v,0)
   If pAnimTim(cyc)>128
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,0.1)
    ChangeAnim(v,83) : SharpTransition(v,83,0.1)
@@ -2717,8 +2717,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=62 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=72
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0 : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -2751,8 +2751,8 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=57 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=67
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,2)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarArea(v,0,0,0,10)
@@ -2779,15 +2779,15 @@ Function MoveAnims(cyc)
   If pAnimTim(cyc)=38 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=48
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0
    pDT(cyc)=50-pHealth(cyc) : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
    FindSmashes(cyc,0) : FindSmashes(v,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : SpecialEffects(cyc,v)
   EndIf
-  If pAnimTim(cyc)=66 Then ProduceSound(p(v),sFall,22050,1) : FindSmashes(v,0)
+  If pAnimTim(cyc)=66 Then MatFallImpact(v,44100,1) : FindSmashes(v,0)
   If pAnimTim(cyc)>82
    ChangeAnim(cyc,80) : SharpTransition(cyc,80,180)
    ChangeAnim(v,80) : SharpTransition(v,80,0.1)
@@ -2813,8 +2813,8 @@ Function MoveAnims(cyc)
   If v>0 And pAnimTim(cyc)=45 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=55
    Pop(cyc,Rnd(2,7),0) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
-   ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
+   MatImpact(v,22050,0.5,0.5)
+   ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),0.3) 
    pHealth(v)=pHealth(v)-12 : pHP(v)=0
    pDT(cyc)=50-pHealth(cyc) : pDT(v)=325-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5

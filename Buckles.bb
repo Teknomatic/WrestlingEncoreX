@@ -153,7 +153,7 @@ Function BuckleMoves(cyc)
   If pAnimTim(cyc)=116 Then FindSmashes(cyc,1) : FindSmashes(v,1)
   If pAnimTim(cyc)=125
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,0)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
+   MatImpact(v,22050,1,1)
    ProduceSound(p(v),sImpact(6),22050,0) : ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0
    pDT(cyc)=200-pHealth(cyc) : pDT(v)=400-pHealth(v)
@@ -205,7 +205,7 @@ Function BuckleMoves(cyc)
   If pAnimTim(cyc)=22 Then FindSmashes(v,1)
   If pAnimTim(cyc)=30
    Pop(cyc,Rnd(2,7),0)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
+   MatImpact(v,22050,1,1)
    ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
    pHealth(v)=pHealth(v)-3 : pHP(v)=0 : pDT(v)=200-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-5
@@ -240,7 +240,7 @@ Function BuckleMoves(cyc)
   If pAnimTim(cyc)=94 Then FindSmashes(v,1)
   If pAnimTim(cyc)=102
    Pop(cyc,Rnd(2,7),0)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
+   MatImpact(v,22050,1,1)
    ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
    pHealth(v)=pHealth(v)-2 : pHP(v)=0 : pDT(v)=100-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+1 : pHeat(v)=pHeat(v)-1
@@ -270,13 +270,13 @@ Function BuckleMoves(cyc)
   If pAnimTim(cyc)=117 Then ProduceSound(p(cyc),sSwing,21000,0)
   If pAnimTim(cyc)=115 Then FindSmashes(cyc,1)
   If pAnimTim(cyc)=127
-   ProduceSound(p(cyc),sFall,22050,1) : ProduceSound(p(cyc),sThud,22050,1)
+   MatImpact(cyc,22050,1,1)
    FindSmashes(cyc,0) : pHP(cyc)=pHP(cyc)-1
   EndIf 
   If pAnimTim(cyc)=127 Then FindSmashes(v,1)
   If pAnimTim(cyc)=140
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,0)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
+   MatImpact(v,22050,1,1)
    ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
    pHealth(v)=pHealth(v)-15 : pHP(v)=0 : pDT(v)=350-pHealth(v)
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5

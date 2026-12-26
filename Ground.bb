@@ -300,7 +300,7 @@ Function HeadMoves(cyc)
   EndIf 
   If pAnimTim(cyc)=10 Or pAnimTim(cyc)=20 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=40 Or pAnimTim(cyc)=50 Or pAnimTim(cyc)=60 Then pStepTim(cyc)=99
-  If pAnimTim(cyc)=30 Then ProduceSound(p(cyc),sFall,22050,0.5)
+  If pAnimTim(cyc)=30 Then MatFallImpact(cyc,22050,0.5)
   ;wrench
   start=70
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)
@@ -390,7 +390,7 @@ Function HeadMoves(cyc)
   EndIf 
   If pAnimTim(cyc)=17 Or pAnimTim(cyc)=35 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=10 Or pAnimTim(cyc)=22 Or pAnimTim(cyc)=40 Then pStepTim(cyc)=99
-  If pAnimTim(cyc)=28 Then ProduceSound(p(cyc),sFall,22050,0.5)
+  If pAnimTim(cyc)=28 Then MatFallImpact(cyc,22050,0.5)
   ;wrench
   start=50
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)
@@ -457,14 +457,14 @@ Function HeadMoves(cyc)
   If pAnimTim(cyc)=17 Then FindSmashes(cyc,1)
   If pAnimTim(cyc)=27
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(cyc),sFall,22050,1) : ProduceSound(p(cyc),sThud,22050,1)
+   MatImpact(cyc,22050,1,1)
    ProduceSound(p(v),sImpact(3),22050,0) : ProduceSound(p(v),sPain(3),GetVoice(v),1) 
    pHealth(v)=pHealth(v)-6 : pHP(v)=0
    pHeat(cyc)=pHeat(cyc)+5 : pHeat(v)=pHeat(v)-2
    FindSmashes(cyc,0) : ScarLimb(v,1,5)
    WeaponImpact(cyc,v) : DropWeapon(cyc,5)
   EndIf
-  If pAnimTim(cyc)=47 Then ProduceSound(p(v),sFall,22050,0) : FindSmashes(v,0)
+  If pAnimTim(cyc)=47 Then MatFallImpact(v,22050,0) : FindSmashes(v,0)
   If pAnimTim(cyc)>87
    ChangeAnim(cyc,0) : SharpTransition(cyc,1,180)
    ChangeAnim(v,81) : SharpTransition(v,80,0.1)
@@ -481,7 +481,7 @@ Function HeadMoves(cyc)
   EndIf 
   If pAnimTim(cyc)=12 Or pAnimTim(cyc)=30 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=25 Then pStepTim(cyc)=99
-  If pAnimTim(cyc)=35 Then ProduceSound(p(cyc),sFall,22050,0.5)
+  If pAnimTim(cyc)=35 Then MatFallImpact(cyc,22050,0.5)
   ;wrench
   start=47
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)
@@ -732,7 +732,7 @@ Function LegMoves(cyc)
   If pAnimTim(cyc)=10 Or pAnimTim(cyc)=40 Or pAnimTim(cyc)=65 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=35 Or pAnimTim(cyc)=70 Then pStepTim(cyc)=99
   If pAnimTim(cyc)=50 Then ProduceSound(p(v),sPain(Rnd(1,2)),GetVoice(v),0)
-  If pAnimTim(cyc)=65 Then ProduceSound(p(cyc),sFall,22050,0.5)
+  If pAnimTim(cyc)=65 Then MatFallImpact(cyc,22050,0.5)
   ;wrench
   start=80
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)
@@ -765,7 +765,7 @@ Function LegMoves(cyc)
   If pAnimTim(cyc)=6 Or pAnimTim(cyc)=22 Or pAnimTim(cyc)=38 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=16 Or pAnimTim(cyc)=27 Or pAnimTim(cyc)=43 Then pStepTim(cyc)=99
   If pAnimTim(cyc)=38 Then ProduceSound(p(v),sPain(Rnd(1,2)),GetVoice(v),0)
-  If pAnimTim(cyc)=57 Then ProduceSound(p(cyc),sFall,22050,0)
+  If pAnimTim(cyc)=57 Then MatFallImpact(cyc,22050,0)
   ;wrench
   start=68
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)
@@ -860,7 +860,7 @@ Function LegMoves(cyc)
   If pAnimTim(cyc)=12 Or pAnimTim(cyc)=30 Or pAnimTim(cyc)=65 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=6 Or pAnimTim(cyc)=40 Then pStepTim(cyc)=99
   If pAnimTim(cyc)=15 Then ProduceSound(p(v),sPain(Rnd(1,2)),GetVoice(v),0)
-  If pAnimTim(cyc)=35 Then ProduceSound(p(cyc),sFall,22050,0.5)
+  If pAnimTim(cyc)=35 Then MatFallImpact(cyc,22050,0.5)
   ;wrench
   start=40
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)
@@ -893,7 +893,7 @@ Function LegMoves(cyc)
   If pAnimTim(cyc)=12 Or pAnimTim(cyc)=30 Or pAnimTim(cyc)=65 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=6 Or pAnimTim(cyc)=40 Then pStepTim(cyc)=99
   If pAnimTim(cyc)=15 Then ProduceSound(p(v),sPain(Rnd(1,2)),GetVoice(v),0)
-  If pAnimTim(cyc)=35 Then ProduceSound(p(cyc),sFall,22050,0.5)
+  If pAnimTim(cyc)=35 Then MatFallImpact(cyc,22050,0.5)
   ;wrench
   start=40
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)
@@ -927,11 +927,11 @@ Function LegMoves(cyc)
   If pAnimTim(cyc)=32 Or pAnimTim(cyc)=55 Then ProduceSound(p(cyc),sSwing,20000,0)
   ;If pAnimTim(cyc)=>10 And pAnimTim(cyc)=<45 Then MoveTurn(cyc,v,1) 
   If pAnimTim(cyc)=30 Then FindSmashes(cyc,1)
-  If pAnimTim(cyc)=47 Then ProduceSound(p(cyc),sFall,22050,0) : FindSmashes(cyc,0)
+  If pAnimTim(cyc)=47 Then MatFallImpact(cyc,22050,0) : FindSmashes(cyc,0)
   If v>0 And pAnimTim(cyc)=62 Then FindSmashes(v,1)
   If v>0 And pAnimTim(cyc)=72
    Pop(cyc,Rnd(2,7),1) : RiskApplause(cyc,3)
-   ProduceSound(p(v),sFall,22050,1) : ProduceSound(p(v),sThud,22050,1)
+   MatImpact(v,22050,1,1)
    ProduceSound(p(v),sPain(Rnd(2,3)),GetVoice(v),1) 
    pHealth(v)=pHealth(v)-6 : pHP(v)=0 : pDT(v)=100
    pHeat(cyc)=pHeat(cyc)+10 : pHeat(v)=pHeat(v)-5
@@ -955,7 +955,7 @@ Function LegMoves(cyc)
   If pAnimTim(cyc)=10 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=15 Then pStepTim(cyc)=99
   If pAnimTim(cyc)=20 Then ProduceSound(p(v),sPain(Rnd(1,2)),GetVoice(v),0)
-  If pAnimTim(cyc)=30 Then ProduceSound(p(cyc),sFall,22050,0.3)
+  If pAnimTim(cyc)=30 Then MatFallImpact(cyc,22050,0.3)
   ;wrench
   start=40
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)
@@ -988,7 +988,7 @@ Function LegMoves(cyc)
   If pAnimTim(cyc)=15 Or pAnimTim(cyc)=25 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=6 Or pAnimTim(cyc)=30 Then pStepTim(cyc)=99
   If pAnimTim(cyc)=15 Then ProduceSound(p(v),sPain(Rnd(1,2)),GetVoice(v),0)
-  If pAnimTim(cyc)=20 Then ProduceSound(p(cyc),sFall,22050,0.3)
+  If pAnimTim(cyc)=20 Then MatFallImpact(cyc,22050,0.3)
   ;wrench
   start=35
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)
@@ -1020,7 +1020,7 @@ Function LegMoves(cyc)
   EndIf 
   If pAnimTim(cyc)=10 Or pAnimTim(cyc)=20 Or pAnimTim(cyc)=37 Then ProduceSound(p(cyc),sShuffle(Rnd(1,3)),44100,0)
   If pAnimTim(cyc)=28 Then pStepTim(cyc)=99
-  If pAnimTim(cyc)=40 Then ProduceSound(p(cyc),sFall,22050,0.5)
+  If pAnimTim(cyc)=40 Then MatFallImpact(cyc,22050,0.5)
   ;wrench
   start=47
   If pAnimTim(cyc)<start Then DropWeapon(cyc,start*2)

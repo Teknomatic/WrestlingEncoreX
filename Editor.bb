@@ -1011,8 +1011,7 @@ Function CostumeChanges()
  value=0
  ;gimmicks
  If charTheme(0)>0 And charTheme(0)<>charTheme(gamChar(slot))
-  If DefaultPitch(charTheme(0))=8000 Then value=value+250 
-  If DefaultPitch(charTheme(0))>8000 Then value=value+500
+  value=value+500
  EndIf
  If charLight(0)>0 And charLight(0)<>charLight(gamChar(slot)) Then value=value+250 
  ;costumes
@@ -1402,9 +1401,7 @@ End Function
 
 ;DEFAULT THEME PITCH
 Function DefaultPitch(theme)
- pitch=22050 
- If theme=1 Then pitch=44100 
- If theme=>26 And theme=<42 Then pitch=8000
+ pitch=44100
  Return pitch
 End Function
 
