@@ -1,4 +1,4 @@
-# Wrestling Encore
+# Wrestling Encore v2.0.1
 
 Improving sounds in genera, dropped the old 8000Hz and 22050Hz quality in favor of modern CD quality audio (44.1Khz)
 
@@ -15,7 +15,7 @@ Improving sounds in genera, dropped the old 8000Hz and 22050Hz quality in favor 
 - **Changing an entrance theme** now has a consistent career cost.
 
 
-# Wrestling Encore 2.0.0
+# Wrestling Encore v2.0.0
 
 Wrestling Encore returns. First released twenty years ago, this updated edition brings the classic wrestling career simulation to modern PCs while preserving the game and its distinctive wrestling world.
 
